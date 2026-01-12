@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonh Daveson Dator | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body data-theme="light">
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="logo">
+        <a href="#" class="logo-link" aria-label="Go to top">
+          <span class="logo-mark">D</span>
+          <span class="logo-text">Dator</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button id="theme-toggle" aria-label="Toggle theme">
+          🌙
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container animate">
+      <div class="hero-content">
+        <h2>Hello, I’m<br><span>Jonh Daveson Dator</span></h2>
+
+        <p class="hero-description">
+          I am an IT student who enjoys learning and building simple digital systems. I am eager to improve my skills
+          and help make useful solutions.
+        </p>
+
+        <a a href="#contact" aria-label="Contact Form" class="btn-primary">
+          Say Hello!
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img id="profile-img" src="assets/images/profile_light.png" alt="Jonh Daveson Dator"
+          data-light="assets/images/profile_light.png" data-light-hover="assets/images/profile_lpose.png"
+          data-dark="assets/images/profile_dark.png" data-dark-hover="assets/images/profile_dpose.png" />
+      </div>
+    </section>
+
+
+    <section id="about" class="section about-section animate">
+      <div class="about-container container">
+        <!-- Left Column -->
+        <div class="about-left">
+          <div class="about-image">
+            <img id="about-profile-img" src="assets/images/profile_light.png" alt="Jonh Daveson Dator"
+              data-light="assets/images/lightmode.png" data-dark="assets/images/darkmode.png" />
+          </div>
+
+          <!-- Social / Contact Links under image -->
+          <div class="about-social">
+            <a href="https://github.com/cybber-pandda" target="_blank" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/jonh-daveson-dator-209101335/" target="_blank" aria-label="LinkedIn">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://www.facebook.com/dator.daveson" target="_blank" aria-label="Facebook">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&to=thejddator@email.com" target="_blank" aria-label="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <h3>I am a 4th Year BS Information Technology Student</h3>
+
+          <p class="about-description">
+            I am a student eager to learn through hands-on experience, develop practical skills, and contribute to real
+            IT projects while building a strong foundation for my future career.
+          </p>
+
+          <p class="about-description">
+            I am passionate about web development, system design, and improving digital solutions. I enjoy working with
+            others and taking on challenges that help me grow as an IT professional.
+          </p>
+
+          <!-- Optional Button -->
+          <a href="assets/resume/CV-Dator.pdf" target="_blank" class="btn-primary">
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section education-section animate">
+      <div class="container">
+        <h3>Education</h3>
+
+        <!-- College -->
+        <div class="education-card">
+          <div class="education-image">
+            <img src="assets/images/cstc.png" alt="College of Sciences, Technology and Communications"
+              data-light="assets/images/cstc.png" data-dark="assets/images/cstc_dark.png">
+          </div>
+
+          <div class="education-content">
+            <h4>Bachelor of Science in Information Technology</h4>
+            <p class="education-school">
+              College of Sciences, Technology and Communications (CSTC)
+            </p>
+            <p class="education-year">2020 – 2024</p>
+            <p class="education-desc">
+              I studied system design, development, and administration. I completed academic projects mostly focusing on
+              front-end development and gained hands-on experience in debugging, testing, and updating systems during
+              our capstone project.
+            </p>
+          </div>
+        </div>
+
+        <!-- Senior High -->
+        <div class="education-card reverse">
+          <div class="education-image">
+            <img src="assets/images/snhs.jpg" alt="Sampaloc National High School" data-light="assets/images/snhs.jpg"
+              data-dark="assets/images/snhs_dark.png">
+          </div>
+
+          <div class="education-content">
+            <h4>Senior High School – STEM</h4>
+            <p class="education-school">
+              Sampaloc National High School
+            </p>
+            <p class="education-year">2020 – 2022</p>
+            <p class="education-desc">
+              Science, Technology, Engineering, and Mathematics (STEM) strand with
+              emphasis on analytical thinking, research, and problem-solving skills.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="skills" class="section skills-section animate">
+      <div class="container">
+        <h3>Skills & Interests</h3>
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <div class="skill-card">
+            <h4>UI/UX Design (Figma)</h4>
+            <p>Helps develop simple and functional user interfaces through Figma, wireframes, and prototyping.</p>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="skill-card">
+            <h4>Front-End Development</h4>
+            <p>Helps create responsive web interfaces using HTML, CSS, and JavaScript, prioritizing clarity and
+              user-friendliness.</p>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="skill-card">
+            <h4>Programming Languages</h4>
+            <p>Familiar with Java, C#, and Python through academic projects, capable of developing simple applications
+              and solving programming problems.</p>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="skill-card">
+            <h4>Laravel Framework</h4>
+            <p>Basic experience developing server-side applications and web systems using the Laravel PHP framework.</p>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="skill-card">
+            <h4>System & Functional Testing</h4>
+            <p>Performing tests on systems and applications to identify bugs and ensure quality and functionality.</p>
+          </div>
+
+          <!-- Skill 6 -->
+          <div class="skill-card">
+            <h4>Bug Identification & Reporting</h4>
+            <p>Helps recognize software issues and records them clearly to assist developers and stakeholders.</p>
+          </div>
+
+          <!-- Skill 7 -->
+          <div class="skill-card">
+            <h4>Technical Documentation</h4>
+            <p>Creating proper documentation for systems, processes, and revisions to support team and user
+              understanding.</p>
+          </div>
+
+          <!-- Skill 8 -->
+          <div class="skill-card">
+            <h4>Learning Interests</h4>
+            <p>Interested in exploring AI tools to improve productivity, support problem-solving, and enhance IT
+              projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section projects-section animate">
+      <div class="container">
+        <h3>Projects</h3>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h4>TantucoCTC</h4>
+            <p class="project-subtitle">A Web-Based Order Management and Delivery Tracking System for Tantuco
+              Construction and Trading Corporation</p>
+            <span class="project-role">Author, Designer & Developer</span>
+          </div>
+
+          <ul class="project-details">
+            <li>Contributed to the development of a web-based order management and delivery tracking system for Tantuco
+              Construction and Trading Corporation.</li>
+            <li>Designed and structured UI/UX flows using Figma to improve usability and navigation.</li>
+            <li>Conducted system and functional testing, including bug identification, reporting, and fix verification.
+            </li>
+            <li>Created documentation and revision notes and collaborated with the team to refine features based on
+              feedback.</li>
+          </ul>
+
+          <a href="https://tantuco-ctc.store/" target="_blank" class="btn-primary">View Project</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact" class="section container animate">
+      <h3>Contact</h3>
+      <form id="contact-form" class="contact-form">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <textarea name="message" placeholder="Message" required></textarea>
+        <button type="submit" class="btn-primary">Send</button>
+        <p id="form-message" class="form-message"></p>
+      </form>
+    </section>
+
+
+    <footer class="footer">
+      <p>© 2026 Jonh Daveson Dator</p>
+      <div class="about-social">
+        <a href="https://github.com/cybber-pandda" target="_blank" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/jonh-daveson-dator-209101335/" target="_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://www.facebook.com/dator.daveson" target="_blank" aria-label="Facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&to=thejddator@email.com" target="_blank" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </footer>
+
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init("OWq7EuMDAr7TS7fcq"); // Your Public Key
+      })();
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
