@@ -24,21 +24,23 @@ hamburger.addEventListener("click", () => {
 // SECTION BACKGROUNDS
 // ------------------------
 const bgColorsLight = {
-  "hero": "#f5f5f5",
-  "about": "#e0f7fa",
-  "education": "#fff3e0",
-  "skills": "#f3e5f5",
-  "projects": "#e8f5e9",
-  "contact": "#fff8e1"
+  "hero": "#f3f6fa",       // Soft Ice Blue
+  "about": "#ebf2ed",      // Soft Cool Sage
+  "experience": "#e9eff5", // Soft Steel Blue
+  "education": "#f6f3ed",  // Soft Warm Sand
+  "skills": "#edeef4",     // Soft Slate Lavender
+  "projects": "#ecf3ef",   // Soft Mint Gray
+  "contact": "#f8f4f0"     // Soft Pearl Peach
 };
 
 const bgColorsDark = {
-  "hero": "#121212",
-  "about": "#1e1e1e",
-  "education": "#222222",
-  "skills": "#1c1c1c",
-  "projects": "#181818",
-  "contact": "#101010"
+  "hero": "#0a0e17",       // Deep Space Blue
+  "about": "#0d151c",      // Deep Steel Teal
+  "experience": "#0f172a", // Deep Indigo Slate
+  "education": "#15121c",  // Deep Violet Slate
+  "skills": "#0c1817",     // Deep Sage Slate
+  "projects": "#121612",   // Deep Charcoal Forest
+  "contact": "#16130e"     // Deep Bronze Charcoal
 };
 
 // ========================
@@ -82,8 +84,8 @@ function updateProfileImage(img, isHover = false) {
           ? img.dataset.darkHover
           : img.dataset.dark
         : isHover
-        ? img.dataset.lightHover
-        : img.dataset.light;
+          ? img.dataset.lightHover
+          : img.dataset.light;
   } else {
     // About image: no hover
     img.src = theme === "dark" ? img.dataset.dark : img.dataset.light;
@@ -125,7 +127,7 @@ updateAllProfileImages();
 // CONTACT FORM SUBMISSION (EmailJS)
 // ========================
 
-contactForm.addEventListener("submit", function(e) {
+contactForm.addEventListener("submit", function (e) {
   e.preventDefault();
   const btn = contactForm.querySelector("button[type='submit']");
   btn.disabled = true;
@@ -161,6 +163,15 @@ function updateBackground() {
     if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
       const bgColor = theme === "dark" ? bgColorsDark[id] : bgColorsLight[id];
       body.style.setProperty('--bg-color', bgColor);
+
+      // Highlight active nav link (ScrollSpy)
+      document.querySelectorAll(".nav-links a").forEach(link => {
+        if (link.getAttribute("href") === `#${id}`) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
     }
   });
 }
@@ -193,3 +204,58 @@ const scrollObserver = new IntersectionObserver(
 
 const animatedSections = document.querySelectorAll(".animate");
 animatedSections.forEach(section => scrollObserver.observe(section));
+
+// ========================
+// SMOOTH SCROLL FOR ANCHOR LINKS
+// ========================
+function smoothScrollTo(targetPosition, duration) {
+  const startPosition = window.scrollY || window.pageYOffset;
+  const distance = targetPosition - startPosition;
+  let startTime = null;
+
+  function animation(currentTime) {
+    if (startTime === null) startTime = currentTime;
+    const timeElapsed = currentTime - startTime;
+    const run = ease(timeElapsed, startPosition, distance, duration);
+    window.scrollTo(0, run);
+    if (timeElapsed < duration) {
+      requestAnimationFrame(animation);
+    }
+  }
+
+  // Quadratic ease-in-out timing function
+  function ease(t, b, c, d) {
+    t /= d / 2;
+    if (t < 1) return (c / 2) * t * t + b;
+    t--;
+    return (-c / 2) * (t * (t - 2) - 1) + b;
+  }
+
+  requestAnimationFrame(animation);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    // Close mobile menu if active
+    if (navLinks) {
+      navLinks.classList.remove("active");
+    }
+
+    const targetId = this.getAttribute("href");
+    if (targetId === "#") {
+      smoothScrollTo(0, 800);
+      return;
+    }
+
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+      const header = document.querySelector(".site-header");
+      const headerHeight = header ? header.offsetHeight : 70;
+      const targetPosition = window.scrollY + targetElement.getBoundingClientRect().top - headerHeight + 1;
+
+      smoothScrollTo(targetPosition, 800); // 800ms duration
+    }
+  });
+});
